@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Code2, ShoppingCart, Layout, Zap, Terminal, Activity, Languages } from 'lucide-react';
 import { motion } from 'framer-motion';
+import ContactForm from './components/ContactForm';
 
 interface WebsiteHomeProps {
     onBack: () => void;
@@ -127,6 +128,15 @@ export default function WebsiteHome({ onBack }: WebsiteHomeProps): JSX.Element {
                     </div>
                 </div>
             </div>
+
+            {/* Contact */}
+            <section id="contact" className="relative z-10 max-w-2xl mx-auto mb-20">
+                <div className="text-center mb-10">
+                    <h2 className="text-2xl font-black text-white mb-3 tracking-tighter uppercase">Kapcsolat</h2>
+                    <p className="text-zinc-500 text-xs font-mono tracking-widest uppercase">// Indítson projektet</p>
+                </div>
+                <ContactForm variant="emerald" />
+            </section>
 
             {/* Footer */}
             <footer className="relative z-10 max-w-7xl mx-auto py-12 flex justify-between items-center border-t border-zinc-900/50">

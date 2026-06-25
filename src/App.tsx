@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Home, ChevronRight, Globe, Code2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SmarthomeContent from './SmarthomeHome.tsx';
 import ThreeDHomeContent from './3DHome.tsx';
 import WebsiteContent from './WebsiteHome.tsx';
+import AdminLogin from './components/AdminLogin.tsx';
+import SubmissionsView from './components/SubmissionsView.tsx';
 
 const Printer3D = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -15,11 +17,18 @@ const Printer3D = ({ size = 24, className = "" }: { size?: number, className?: s
     </svg>
 );
 
-type View = 'portal' | '3d' | 'smarthome' | 'websites';
+type View = 'portal' | '3d' | 'smarthome' | 'websites' | 'admin-login' | 'submissions';
 
 export default function App(): JSX.Element {
     const [view, setView] = useState<View>('portal');
     const [expanding, setExpanding] = useState<View | null>(null);
+    const [adminToken, setAdminToken] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (window.location.pathname === '/ok-admin') {
+            setView('admin-login');
+        }
+    }, []);
 
     const handleNavigation = (target: View) => {
         setExpanding(target);
@@ -36,7 +45,9 @@ export default function App(): JSX.Element {
     };
 
     return (
-        <main className="relative min-h-screen w-full bg-black overflow-hidden selection:bg-orange-500/30">
+        <main className={`relative min-h-screen w-full overflow-hidden selection:bg-orange-500/30 transition-colors duration-300 ${
+                expanding === 'smarthome' ? 'bg-white' : expanding === '3d' ? 'bg-[#080808]' : expanding === 'websites' ? 'bg-[#020202]' : 'bg-black'
+            }`}>
             <AnimatePresence mode="wait">
                 {view === 'portal' && (
                     <motion.div
@@ -136,7 +147,26 @@ export default function App(): JSX.Element {
                         <WebsiteContent onBack={() => setView('portal')} />
                     </motion.div>
                 )}
+
+                {view === 'admin-login' && (
+                    <motion.div key="admin-login" variants={pageVariants} initial="initial" animate="animate" exit="exit">
+                        <AdminLogin
+                            onLogin={(token) => { setAdminToken(token); setView('submissions'); }}
+                            onBack={() => setView('portal')}
+                        />
+                    </motion.div>
+                )}
+
+                {view === 'submissions' && adminToken && (
+                    <motion.div key="submissions" variants={pageVariants} initial="initial" animate="animate" exit="exit">
+                        <SubmissionsView
+                            token={adminToken}
+                            onBack={() => setView('portal')}
+                        />
+                    </motion.div>
+                )}
             </AnimatePresence>
+
         </main>
     );
 }

@@ -103,7 +103,7 @@ export default function ContactForm({ variant = 'blue' }: ContactFormProps) {
                 <div className="mb-10">
                     <h3 className={themes.title}>Kapcsolatfelvétel</h3>
                     <p className={themes.subtitle}>
-                        {variant === 'blue' ? "Kérjen mérnöki szaktanácsadást" : variant === 'emerald' ? "// DEPLOY_PROJECT" : "[ INITIATE_DATA_TRANSFER ]"}
+                        {variant === 'blue' ? "Kérjen tanácsot a megfelelő zár kiválasztásához" : variant === 'emerald' ? "// DEPLOY_PROJECT" : "[ INITIATE_DATA_TRANSFER ]"}
                     </p>
                 </div>
 
@@ -111,8 +111,8 @@ export default function ContactForm({ variant = 'blue' }: ContactFormProps) {
                     <div className={`mb-8 p-6 ${themes.statusSuccess} border flex items-center gap-4 animate-in fade-in slide-in-from-top-4`}>
                         <CheckCircle className="flex-shrink-0" />
                         <div>
-                            <p className="font-bold uppercase tracking-wider text-xs">Sikeres küldés</p>
-                            <p className="opacity-80 text-[10px] uppercase mt-1">Rendszerünk rögzítette az adatokat.</p>
+                            <p className="font-bold uppercase tracking-wider text-xs">Köszönjük a megkeresést!</p>
+                            <p className="opacity-80 text-[10px] uppercase mt-1">Munkatársunk hamarosan telefonon vagy e-mailben keresi Önt.</p>
                         </div>
                     </div>
                 )}
